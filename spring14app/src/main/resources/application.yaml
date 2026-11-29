@@ -1,0 +1,14 @@
+#spring.application.name=spring14app
+#spring.profiles.active=qa
+
+spring:
+  application:
+    name: spring14app
+  profiles:
+    active: prod
+  threads:
+    virtual:
+      enabled: true
+my-api:
+  key: qwerq
+  vendor: istad

@@ -1,0 +1,4 @@
+#server.port=24000
+
+server:
+  port: 24000
