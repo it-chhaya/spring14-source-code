@@ -27,6 +27,6 @@ public class User {
     @Column(nullable = false)
     private Boolean status;
 
-
-
+    @OneToOne
+    private Address address;
 }
