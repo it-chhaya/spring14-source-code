@@ -7,6 +7,7 @@ import lombok.Setter;
 
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.util.List;
 import java.util.UUID;
 
 @Getter
@@ -34,4 +35,7 @@ public class Order {
 
     @ManyToOne
     private User user;
+
+    @OneToMany(mappedBy = "order")
+    private List<OrderLine> orderLines;
 }
