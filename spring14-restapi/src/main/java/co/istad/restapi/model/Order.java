@@ -1,0 +1,37 @@
+package co.istad.restapi.model;
+
+import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+import java.math.BigDecimal;
+import java.time.Instant;
+import java.util.UUID;
+
+@Getter
+@Setter
+@NoArgsConstructor
+@Entity
+@Table(name = "orders")
+public class Order {
+    @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
+    private UUID id;
+    private Float discount;
+    @Column(nullable = false)
+    private BigDecimal grandTotalPrice;
+    @Column(nullable = false, length = 500)
+    private String orderAddress;
+
+    @Column(nullable = false)
+    @Enumerated(EnumType.STRING)
+    private OrderStatus status;
+
+    @Column(nullable = false)
+    private Instant orderedAt;
+    private Instant lastModifiedAt;
+
+    @ManyToOne
+    private User user;
+}
