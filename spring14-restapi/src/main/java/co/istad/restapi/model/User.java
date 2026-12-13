@@ -5,6 +5,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.Set;
 import java.util.UUID;
 
 // POJO = Plain Old Java Object
@@ -29,4 +30,12 @@ public class User {
 
     @OneToOne
     private Address address;
+
+    @ManyToMany
+    @JoinTable(
+            name = "system_permissions",
+            joinColumns = @JoinColumn(name = "user_id"),
+            inverseJoinColumns = @JoinColumn(name = "role_id")
+    )
+    private Set<Role> roles;
 }
