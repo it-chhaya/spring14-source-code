@@ -1,0 +1,23 @@
+package co.istad.restapi.mapper;
+
+import co.istad.restapi.dto.CategoryResponse;
+import co.istad.restapi.dto.ProductResponse;
+import co.istad.restapi.model.Product;
+import org.springframework.stereotype.Component;
+
+@Component
+public class ProductMapper {
+
+    public ProductResponse toProductResponse(Product product) {
+        return ProductResponse.builder()
+                .id(product.getId())
+                .name(product.getName())
+                .description(product.getDescription())
+                .price(product.getPrice())
+                .quantity(product.getQuantity())
+                .category(new CategoryResponse(product.getCategory().getId(), product.getCategory().getName(), product.getCategory().getIcon()))
+                .isAvailable(product.getIsAvailable())
+                .build();
+    }
+
+}

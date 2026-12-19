@@ -3,11 +3,14 @@ package co.istad.restapi.controller;
 import co.istad.restapi.dto.ProductCreateRequest;
 import co.istad.restapi.dto.ProductResponse;
 import co.istad.restapi.service.ProductService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/v1/products")
@@ -19,13 +22,14 @@ public class ProductController {
 
     // Select all products endpoint
     @GetMapping
-    public void selectAllProducts() {
-        log.info("Select all products");
+    public List<ProductResponse> findAll() {
+        return productService.findAll();
     }
 
     @ResponseStatus(HttpStatus.CREATED)
     @PostMapping
     public ProductResponse create(
+            @Valid
             @RequestBody
             ProductCreateRequest productCreateRequest
     ) {
