@@ -1,6 +1,9 @@
 package co.istad.restapi.controller;
 
-import co.istad.restapi.dto.ProductRequest;
+import co.istad.restapi.dto.ProductCreateRequest;
+import co.istad.restapi.dto.ProductResponse;
+import co.istad.restapi.service.ProductService;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -9,7 +12,10 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/api/v1/products")
 @Slf4j
+@RequiredArgsConstructor
 public class ProductController {
+
+    private final ProductService productService;
 
     // Select all products endpoint
     @GetMapping
@@ -17,20 +23,13 @@ public class ProductController {
         log.info("Select all products");
     }
 
-    //@ResponseStatus(HttpStatus.CREATED)
+    @ResponseStatus(HttpStatus.CREATED)
     @PostMapping
-    public ResponseEntity<?> createNewProduct(
+    public ProductResponse create(
             @RequestBody
-            ProductRequest productRequest
+            ProductCreateRequest productCreateRequest
     ) {
-        log.info("Create new product with data: {}", productRequest);
-        if (productRequest.price() > 10000) {
-            return new ResponseEntity<>("Price cannot greater than 10000", HttpStatus.INTERNAL_SERVER_ERROR);
-        } else if (productRequest.price() < 0) {
-            return new ResponseEntity<>("Price cannot less than 0", HttpStatus.BAD_REQUEST);
-        } else {
-            return new ResponseEntity<>("You created a new product", HttpStatus.CREATED);
-        }
+        return productService.create(productCreateRequest);
     }
 
     @PutMapping("/{id}")

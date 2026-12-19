@@ -1,11 +1,53 @@
 package co.istad.restapi.service.impl;
 
-import co.istad.restapi.dto.ProductRequest;
+import co.istad.restapi.dto.CategoryResponse;
+import co.istad.restapi.dto.ProductCreateRequest;
+import co.istad.restapi.dto.ProductResponse;
+import co.istad.restapi.model.Category;
+import co.istad.restapi.model.Product;
+import co.istad.restapi.repository.CategoryRepository;
+import co.istad.restapi.repository.ProductRepository;
 import co.istad.restapi.service.ProductService;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Service;
 
+@Service
+@Slf4j
+@RequiredArgsConstructor
 public class ProductServiceImpl implements ProductService {
+
+    private final ProductRepository productRepository;
+    private final CategoryRepository categoryRepository;
+
     @Override
-    public void create(ProductRequest productRequest) {
-        // TODO: Implement create product logic
+    public ProductResponse create(ProductCreateRequest productCreateRequest) {
+        // Validate category
+        Category category = categoryRepository.findById(productCreateRequest.categoryId())
+                .orElseThrow();
+        log.info("Found category: {}", category.getId());
+
+        // Create product entity object
+        Product product = new Product();
+        product.setName(productCreateRequest.name());
+        product.setDescription(productCreateRequest.description());
+        product.setPrice(productCreateRequest.price());
+        product.setQuantity(productCreateRequest.quantity());
+        product.setIsAvailable(productCreateRequest.isAvailable());
+        product.setCategory(category);
+
+        // Invoke repository for saving product
+        product = productRepository.save(product);
+        log.info("Product is saved with id: {}", product.getId());
+
+        return ProductResponse.builder()
+                .id(product.getId())
+                .name(product.getName())
+                .description(product.getDescription())
+                .price(product.getPrice())
+                .quantity(product.getQuantity())
+                .category(new CategoryResponse(category.getId(), category.getName(), category.getIcon()))
+                .isAvailable(product.getIsAvailable())
+                .build();
     }
 }
