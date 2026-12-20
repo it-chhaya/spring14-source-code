@@ -11,6 +11,10 @@ import co.istad.restapi.repository.ProductRepository;
 import co.istad.restapi.service.ProductService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
@@ -25,6 +29,33 @@ public class ProductServiceImpl implements ProductService {
     private final ProductRepository productRepository;
     private final CategoryRepository categoryRepository;
     private final ProductMapper productMapper;
+
+
+    @Override
+    public ProductResponse findById(Integer id) {
+        return productRepository.findById(id)
+                .map(productMapper::toProductResponse)
+                .orElseThrow(() ->
+                        new ResponseStatusException(
+                                HttpStatus.NOT_FOUND,
+                                "Product not found"
+                        ));
+    }
+
+
+    @Override
+    public Page<ProductResponse> findAllByPagination(int pageNumber, int pageSize) {
+        if (pageNumber < 0 || pageSize < 1) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid page number or page size");
+        }
+
+        Sort sortByName = Sort.by(Sort.Direction.DESC, "id", "name");
+        Pageable pageable = PageRequest.of(pageNumber, pageSize, sortByName);
+        Page<Product> productPage = productRepository.findAll(pageable);
+
+        return productPage.map(productMapper::toProductResponse);
+    }
+
 
     @Override
     public List<ProductResponse> findAll() {

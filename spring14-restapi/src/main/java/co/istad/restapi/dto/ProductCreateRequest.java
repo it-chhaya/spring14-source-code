@@ -8,26 +8,26 @@ import jakarta.validation.constraints.Size;
 import java.math.BigDecimal;
 
 public record ProductCreateRequest(
-        @NotBlank
-        @Size(min = 1, max = 60)
+        @NotBlank(message = "Name is required")
+        @Size(min = 1, max = 60, message = "Name must be between 1 and 60 characters")
         String name,
 
-        @Size(max = 500)
+        @Size(max = 500, message = "Description must not exceed 500 characters")
         String description,
 
-        @NotNull
-        @Positive
+        @NotNull(message = "Price is required")
+        @Positive(message = "Price must be a positive number")
         BigDecimal price,
 
-        @NotNull
-        @Positive
+        @NotNull(message = "Quantity is required")
+        @Positive(message = "Quantity must be a positive number")
         Integer quantity,
 
-        @NotNull
-        @Positive
+        @NotNull(message = "Category ID is required")
+        @Positive(message = "Category ID must be a positive number")
         Integer categoryId,
 
-        @NotNull
+        @NotNull(message = "Availability is required")
         Boolean isAvailable
 ) {
 }
