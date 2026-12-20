@@ -23,6 +23,13 @@ public class ProductController {
     private final ProductService productService;
 
 
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    @DeleteMapping("/{id}")
+    public void deleteById(@Positive @PathVariable Integer id) {
+        productService.deleteById(id);
+    }
+
+
     @GetMapping("/{id}")
     public ProductResponse findById(@Positive @PathVariable Integer id) {
         return productService.findById(id);
@@ -66,10 +73,5 @@ public class ProductController {
         log.info("Update partially product by id: {}", id);
     }
 
-
-    @DeleteMapping("/{id}")
-    public void deleteProductById(@PathVariable Integer id) {
-        log.info("Delete product by id: {}", id);
-    }
 
 }

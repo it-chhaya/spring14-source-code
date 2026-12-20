@@ -1,6 +1,5 @@
 package co.istad.restapi.service.impl;
 
-import co.istad.restapi.dto.CategoryResponse;
 import co.istad.restapi.dto.ProductCreateRequest;
 import co.istad.restapi.dto.ProductResponse;
 import co.istad.restapi.mapper.ProductMapper;
@@ -29,6 +28,19 @@ public class ProductServiceImpl implements ProductService {
     private final ProductRepository productRepository;
     private final CategoryRepository categoryRepository;
     private final ProductMapper productMapper;
+
+
+    @Override
+    public void deleteById(Integer id) {
+        if (!productRepository.existsById(id)) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Product not found");
+        }
+        productRepository.deleteById(id);
+        /*Product product = productRepository
+                .findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Product not found"));
+        productRepository.delete(product);*/
+    }
 
 
     @Override
@@ -75,13 +87,7 @@ public class ProductServiceImpl implements ProductService {
         log.info("Found category: {}", category.getId());
 
         // Create product entity object
-        Product product = new Product();
-        product.setName(productCreateRequest.name());
-        product.setDescription(productCreateRequest.description());
-        product.setPrice(productCreateRequest.price());
-        product.setQuantity(productCreateRequest.quantity());
-        product.setIsAvailable(productCreateRequest.isAvailable());
-        product.setCategory(category);
+        Product product = productMapper.toProduct(productCreateRequest, category);
 
         // Invoke repository for saving product
         product = productRepository.save(product);

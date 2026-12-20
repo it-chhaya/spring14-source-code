@@ -8,6 +8,8 @@ import java.util.List;
 
 public interface ProductService {
 
+    void deleteById(Integer id);
+
     ProductResponse findById(Integer id);
 
     Page<ProductResponse> findAllByPagination(int pageNumber, int pageSize);

@@ -18,7 +18,18 @@ repositories {
     mavenCentral()
 }
 
+ext {
+    mapstructVersion = "1.6.3"
+    lombokMapStructBindingVersion = "0.2.0"
+}
+
 dependencies {
+
+    compileOnly("org.mapstruct:mapstruct:${mapstructVersion}")
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor("org.mapstruct:mapstruct-processor:${mapstructVersion}")
+    annotationProcessor 'org.projectlombok:lombok'
+    annotationProcessor("org.projectlombok:lombok-mapstruct-binding:${lombokMapStructBindingVersion}")
 
     implementation 'org.springframework.boot:spring-boot-starter-validation'
 
@@ -26,8 +37,7 @@ dependencies {
     runtimeOnly 'org.postgresql:postgresql'
 
     implementation 'org.springframework.boot:spring-boot-starter-webmvc'
-    compileOnly 'org.projectlombok:lombok'
-    annotationProcessor 'org.projectlombok:lombok'
+
     testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
 
     testCompileOnly 'org.projectlombok:lombok'
